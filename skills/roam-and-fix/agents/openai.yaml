@@ -1,0 +1,4 @@
+interface:
+  display_name: "Roam and Fix"
+  short_description: "Explore a live app, repair it, and verify recovery"
+  default_prompt: "Use $roam-and-fix to explore this running app, find the highest-value repair, and verify it safely."
