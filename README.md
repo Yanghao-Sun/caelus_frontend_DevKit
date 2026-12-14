@@ -10,6 +10,7 @@ Single unified entrance for Caelus frontend & mobile engineers to adopt Frank's 
 | **Android Benchmark** | `tools/android/bench-android.sh` (`caelus-bench`) | Orthogonal **Matrix A** (pure performance: frame pacing, idle CPU/FPS, PSS, input latency, cold start TTID) + **Matrix B** (visual pixel diff, `0 Hz` Hardware & spring settle gates) |
 | **Android Roam Harness** | `tools/android/roam_harness.py` (`caelus-roam`) | Deterministic Android UI roam driver with `--suite prod` (zero-FLOW, side-effect-free for production `apps/mobile/` APKs), `--suite full` (Preview), atomic PIL-verified screenshots, `gfxinfo`, and `logcat` 0-error gate |
 | **USB Hot-Reload** | `tools/android/dev-usb.sh` (`caelus-dev-usb`) | Zero-reinstall Metro-over-USB loop for Android dev shells (bypasses OriginOS/vivo/iQOO `PackageInstaller` prompts) |
+| **Update Checker** | `scripts/caelus-devkit-update.sh` (`caelus-devkit-update`) | Cached (4h TTL, 2s timeout, offline-safe) version check triggered automatically by CLI wrappers & `roam-and-fix` Step 0, plus 1-command fast-forward update for DevKit + sibling `caelus-brand` |
 | **Brand Federation (Optional)** | `./install.sh --with-brand` | Unified entrance to the physically separate [`caelus-brand`](https://github.com/Yanghao-Sun/caelus-brand) repo (never copied here) — clones/pulls sibling `../caelus-brand`, links its `caelus-brand` skill & `evaluator-subtractor` agent, and prints its MCP wiring |
 
 ## Quick Start (30 Seconds)
@@ -30,14 +31,17 @@ cd caelus_frontend_DevKit
 
 `install.sh` creates **symlinks** (never hidden copies) into `~/.local/bin/` and your detected AI agent roots (`~/.gemini/config/`, `~/.codex/`, `~/.claude/`).
 
-## Staying Updated
+## Staying Updated (Automatic Check + 1-Command Update)
+
+Every time you run `caelus-bench`, `caelus-roam`, `caelus-dev-usb`, or launch the `roam-and-fix` skill, DevKit runs a lightweight cached version check (`caelus-devkit-update --check`, 4-hour local cache, 2s network cap, silent no-op offline) against GitHub for both `caelus_frontend_DevKit` and sibling `caelus-brand`.
+
+When a newer version is available, it prints a 1-line notice without mutating files mid-run. Update anytime with:
 
 ```bash
-git -C /path/to/caelus_frontend_DevKit pull --ff-only
-# If using --with-brand, also pull sibling ../caelus-brand (or re-run ./install.sh --with-brand)
+caelus-devkit-update
 ```
 
-Because everything is symlinked, `git pull` updates your skills and CLI commands immediately.
+Because everything is symlinked, skills and CLI commands pick up updates immediately. Set `CAELUS_NO_UPDATE_CHECK=1` to suppress checks in CI scripts.
 
 ## Daily Android Commands (Production `apps/mobile/` APK)
 

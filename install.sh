@@ -219,9 +219,13 @@ case "$MODE" in
   install)
     echo "=== Installing Caelus Frontend DevKit ($DEVKIT_DIR) ==="
     chmod +x \
+      "$DEVKIT_DIR/bin/caelus-bench" \
+      "$DEVKIT_DIR/bin/caelus-roam" \
+      "$DEVKIT_DIR/bin/caelus-dev-usb" \
       "$DEVKIT_DIR/tools/android/bench-android.sh" \
       "$DEVKIT_DIR/tools/android/roam_harness.py" \
       "$DEVKIT_DIR/tools/android/dev-usb.sh" \
+      "$DEVKIT_DIR/scripts/caelus-devkit-update.sh" \
       "$DEVKIT_DIR/scripts/sync-from-app.sh"
 
     echo ""
@@ -232,9 +236,10 @@ case "$MODE" in
 
     echo ""
     echo "--- CLI Commands ($BIN_DIR) ---"
-    link_safe "$DEVKIT_DIR/tools/android/bench-android.sh" "$BIN_DIR/caelus-bench" "CLI: caelus-bench"
-    link_safe "$DEVKIT_DIR/tools/android/roam_harness.py" "$BIN_DIR/caelus-roam" "CLI: caelus-roam"
-    link_safe "$DEVKIT_DIR/tools/android/dev-usb.sh" "$BIN_DIR/caelus-dev-usb" "CLI: caelus-dev-usb"
+    link_safe "$DEVKIT_DIR/bin/caelus-bench" "$BIN_DIR/caelus-bench" "CLI: caelus-bench"
+    link_safe "$DEVKIT_DIR/bin/caelus-roam" "$BIN_DIR/caelus-roam" "CLI: caelus-roam"
+    link_safe "$DEVKIT_DIR/bin/caelus-dev-usb" "$BIN_DIR/caelus-dev-usb" "CLI: caelus-dev-usb"
+    link_safe "$DEVKIT_DIR/scripts/caelus-devkit-update.sh" "$BIN_DIR/caelus-devkit-update" "CLI: caelus-devkit-update"
 
     if [[ "$WITH_BRAND" -eq 1 ]]; then
       federate_brand_repo
@@ -255,9 +260,10 @@ case "$MODE" in
     [[ "$HAS_AG" -eq 1 ]] && { check_link "$DEVKIT_DIR/skills/roam-and-fix" "$(ag_roam_skill_dst)" "Antigravity skill: roam-and-fix" || fail=1; }
     [[ "$HAS_CODEX" -eq 1 ]] && { check_link "$DEVKIT_DIR/skills/roam-and-fix" "$HOME/.codex/skills/roam-and-fix" "Codex skill: roam-and-fix" || fail=1; }
     [[ "$HAS_CLAUDE" -eq 1 ]] && { check_link "$DEVKIT_DIR/skills/roam-and-fix" "$HOME/.claude/skills/roam-and-fix" "Claude skill: roam-and-fix" || fail=1; }
-    check_link "$DEVKIT_DIR/tools/android/bench-android.sh" "$BIN_DIR/caelus-bench" "CLI: caelus-bench" || fail=1
-    check_link "$DEVKIT_DIR/tools/android/roam_harness.py" "$BIN_DIR/caelus-roam" "CLI: caelus-roam" || fail=1
-    check_link "$DEVKIT_DIR/tools/android/dev-usb.sh" "$BIN_DIR/caelus-dev-usb" "CLI: caelus-dev-usb" || fail=1
+    check_link "$DEVKIT_DIR/bin/caelus-bench" "$BIN_DIR/caelus-bench" "CLI: caelus-bench" || fail=1
+    check_link "$DEVKIT_DIR/bin/caelus-roam" "$BIN_DIR/caelus-roam" "CLI: caelus-roam" || fail=1
+    check_link "$DEVKIT_DIR/bin/caelus-dev-usb" "$BIN_DIR/caelus-dev-usb" "CLI: caelus-dev-usb" || fail=1
+    check_link "$DEVKIT_DIR/scripts/caelus-devkit-update.sh" "$BIN_DIR/caelus-devkit-update" "CLI: caelus-devkit-update" || fail=1
 
     echo ""
     echo "--- Host Prerequisites ---"
@@ -337,6 +343,7 @@ case "$MODE" in
     unlink_if_owned "$BIN_DIR/caelus-bench" "$DEVKIT_DIR" "CLI: caelus-bench"
     unlink_if_owned "$BIN_DIR/caelus-roam" "$DEVKIT_DIR" "CLI: caelus-roam"
     unlink_if_owned "$BIN_DIR/caelus-dev-usb" "$DEVKIT_DIR" "CLI: caelus-dev-usb"
+    unlink_if_owned "$BIN_DIR/caelus-devkit-update" "$DEVKIT_DIR" "CLI: caelus-devkit-update"
 
     if [[ "$WITH_BRAND" -eq 1 && -d "$BRAND_DIR" ]]; then
       unlink_if_owned "$(ag_brand_skill_dst)" "$BRAND_DIR" "Antigravity skill: caelus-brand"

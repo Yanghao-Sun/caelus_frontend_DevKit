@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+SRC="${BASH_SOURCE[0]}"
+while [[ -L "$SRC" ]]; do
+  DIR="$(cd -P "$(dirname "$SRC")" && pwd)"
+  SRC="$(readlink "$SRC")"
+  [[ "$SRC" != /* ]] && SRC="$DIR/$SRC"
+done
+DEVKIT_DIR="$(cd -P "$(dirname "$SRC")/.." && pwd)"
+"$DEVKIT_DIR/scripts/caelus-devkit-update.sh" --check --quiet || true
+exec "$DEVKIT_DIR/tools/android/bench-android.sh" "$@"

@@ -20,6 +20,10 @@ Never assume a screen or button works because the code compiles or unit tests pa
 
 ## Workflow
 
+### 0. Optional Version Check (Non-Blocking)
+
+If `caelus-devkit-update` is available on `PATH`, run `caelus-devkit-update --check` once at the start of the session to check whether a newer `roam-and-fix` skill or harness version is available on GitHub (4-hour local cache, 2s timeout, silent offline fail-open). Never auto-pull dirty repos or block offline work—if an update is available, surface the 1-line notice (`Run: caelus-devkit-update`) to the user and proceed.
+
 ### 1. Orient First & Lock the Scope Fence (Before Pressing Anything)
 
 Always inspect the active workspace's own front door **first** (`AGENTS.md`, `README`, git branch/revision, active process/runtime, and target surface) so in-scope vs. out-of-scope boundaries come from ground truth rather than guesswork.
